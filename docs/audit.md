@@ -6,16 +6,18 @@ The numerical reference uses a separately assembled ODE and SciPy's adaptive sol
 
 | Check | Evidence observed |
 |---|---|
-| Unit, numerical and API tests | 28 tests passed on Windows CPython 3.12.14 and Linux CPython 3.12.16 |
+| Unit, numerical and API tests | 33 tests passed on Windows CPython 3.12.14 and Linux CPython 3.12.16 |
 | Computational and backend coverage | 434 of 438 executable statements, 99.09%, including API and response schemas |
 | Regeneration | A second complete training/evaluation run reproduced all saved weights and scientific metrics on the reference environment |
 | Lint and formatting | Ruff check and Ruff format check passed |
 | Dependency advisories | pip-audit reported no known vulnerabilities in the locked runtime closure at verification time |
-| Browser | Edge replay, model switching, fault injection, results tables and layout at 390 px passed |
+| Browser | Windows Edge and Linux Chromium passed replay, model switching, active-alarm messaging, final energy reconciliation, restart and layout at 390 px |
 | Distribution | Built wheel includes numeric artifacts, dashboard assets and MIT licence. Compose built with pinned base digests, ran as UID 10001 with a read-only root filesystem and passed health and HTTP checks |
 | Publication materials | Dashboard screenshots came from the live service. One-page case study rendered and text-extracted. README metrics cross-checked against the saved benchmark |
 
 Reproduce the external checks with `uv run python experiments/audit_api.py http://127.0.0.1:8000`. Reproduction, browser and container commands are in the [deployment guide](deployment.md). The checked-in workflow is ready for its first hosted run after publication.
+
+The final rehearsal used a clean Git clone. A new locked environment regenerated the release weights and benchmark. A separate runtime-only environment installed the built wheel and served its dashboard, forecast example and 18 stressed HTTP replays. A fresh Compose build passed the same audit. A conditional forecast check branched the plant from each dashboard origin under the displayed command. The nominal healthy interval contained 109 of 112 healthy room temperatures and zero of 112 temperatures under severe capacity loss. [Forecast results](../benchmarks/dashboard_forecast.json)
 
 ## Five review perspectives
 

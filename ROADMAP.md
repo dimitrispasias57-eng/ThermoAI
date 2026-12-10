@@ -16,3 +16,5 @@ Status and verification commands are recorded in PROJECT_STATUS.md.
 
 The follow-up on matched terminal heat is complete. It meters a common recovery period and reports paired uncertainty across the healthy release cohort. [Evidence](docs/matched-endpoint.md)
 
+All local release gates passed. The final acceptance record includes independent package and browser runs and an evaluation of the forecast shown during replay. [Release audit](docs/audit.md)
+
