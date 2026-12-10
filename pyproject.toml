@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "thermoai-twin"
-version = "1.0.1"
+version = "1.0.2"
 description = "Physics-guided data centre cooling research demonstrator"
 license = "MIT"
 license-files = ["LICENSE"]

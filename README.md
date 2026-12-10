@@ -1,6 +1,6 @@
 # ThermoAI
 
-[![CI status on main](https://github.com/dimitrispasias57-eng/ThermoAI/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/dimitrispasias57-eng/ThermoAI/actions/workflows/verify.yml?query=branch%3Amain) · [Release v1.0.1](https://github.com/dimitrispasias57-eng/ThermoAI/releases/tag/v1.0.1)
+[![CI status on main](https://github.com/dimitrispasias57-eng/ThermoAI/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/dimitrispasias57-eng/ThermoAI/actions/workflows/verify.yml?query=branch%3Amain) · [Release v1.0.2](https://github.com/dimitrispasias57-eng/ThermoAI/releases/tag/v1.0.2)
 
 **Physics-Guided AI Digital Twin for Intelligent Data Centre Cooling and Energy Optimisation**
 
