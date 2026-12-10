@@ -1,0 +1,8 @@
+# Feasibility and industry alignment
+
+The target interview is the handoff from a research model to a usable engineering system. ASI's energy ML role joins prediction and optimisation with production Python. Root Access's physics-based ML role asks for numerical modelling, reproducible simulation pipelines and validation against independent evidence. These postings inform the skill selection. Their location and compensation terms are outside the scope of this portfolio. [ASI](https://jobs.ashbyhq.com/airspace-intelligence.com/e73bc055-8563-4199-b895-678ccf6b0372/) · [Root Access](https://jobs.ashbyhq.com/root-access/6ab61b1c-b92d-4189-86fc-9dc98d5a69ce/)
+
+Sinergym already offers EnergyPlus data-centre environments with economisers. BOPTEST provides standardised experiments for building controllers. ThermoAI focuses on a small, auditable plant that can execute paired controller trials on a laptop. A future validation study could replace its plant with an EnergyPlus case. [Sinergym building catalogue](https://ugr-sail.github.io/sinergym/compilation/main/pages/buildings.html) · [BOPTEST](https://github.com/ibpsa/project1-boptest)
+
+The selected architecture uses a two-state energy balance, NumPy vectorisation for candidate trajectories, small scikit-learn estimators, numeric JSON weights, FastAPI and locally served browser assets. A seeded experiment request carries its own inputs, so there is no database or account requirement. Phase gates appear in the roadmap. The repository started empty on Windows with Git, Edge and a bundled CPython 3.12 runtime. Docker was absent from PATH.
+
