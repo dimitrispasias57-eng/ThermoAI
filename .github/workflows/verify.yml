@@ -18,6 +18,7 @@ jobs:
       - run: uv run python experiments/browser_check.py
       - run: docker compose up --build --wait --wait-timeout 180
       - run: curl --fail http://127.0.0.1:8000/health
+      - run: uv run python experiments/audit_api.py http://127.0.0.1:8000
       - if: always()
         run: docker compose down
 

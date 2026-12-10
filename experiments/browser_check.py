@@ -59,7 +59,10 @@ def verify(capture: bool):
             page.locator("#cursor").fill("85")
             expect(page.locator("#clock")).to_have_text("07:10")
             if capture:
-                page.locator("#diagnostics").scroll_into_view_if_needed()
+                page.locator('a[href="#experiments"]').click()
+                page.locator("#experiments").evaluate(
+                    "(el) => window.scrollTo(0, window.scrollY + el.getBoundingClientRect().top - 16)"
+                )
                 page.screenshot(path=out / "fault-analysis.png")
             page.set_viewport_size({"width": 390, "height": 844})
             page.evaluate("window.scrollTo(0,0)")

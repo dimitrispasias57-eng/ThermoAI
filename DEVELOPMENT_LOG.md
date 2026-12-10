@@ -12,3 +12,11 @@ Nine physical and scenario tests passed, including a separately assembled SciPy 
 
 The first desktop and mobile browser smoke run passed. The initial benchmark used development seeds 54–67. The dashboard exposed a mismatch between commissioning temperatures and the predictive controller's regular operating temperature. Widened commissioning setpoints to 21–26 °C and restricted admissible hybrid candidates to the observed training feature ranges. Reserved later seeds 120–133 for final reporting. Added a positive room-holding load estimate to each forecast. Final evaluation uses the same fixed model choices for all release scenarios.
 
+## Fault review and release freeze
+
+The provisional 120–133 cohort exposed sustained degradation that could remain inside the input ranges. Added online innovation monitoring and a six-step fallback hold. Reclassified those seeds as development data. Froze the engineering decisions before scoring 14 later episodes at indices 240, 244, ..., 292. This last cohort spans multiple synthetic seasons. Repeated the complete experiment into a new directory and compared weights and scientific metrics within numerical tolerance.
+
+## Packaging and portfolio
+
+Validated the dashboard in Edge and captured both screenshots. Executed tests on Windows and in a fresh Linux environment. Built and ran the pinned Compose image under a dedicated local WSL verification distribution. Checked the non-root identity, health endpoint and forecast client. The release image carries application assets and models. The standalone example script runs from the source checkout or can be piped into the container. Documented matched-setpoint results, terminal heat inventory, event misses and structural sensitivity.
+
