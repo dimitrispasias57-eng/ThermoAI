@@ -58,19 +58,40 @@ def verify(capture: bool):
             page.locator("#model").select_option("physics")
             page.locator("#cursor").fill("85")
             expect(page.locator("#clock")).to_have_text("07:10")
+            expect(page.locator("#forecastNote")).to_contain_text("Alarm active")
             if capture:
                 page.locator('a[href="#experiments"]').click()
                 page.locator("#experiments").evaluate(
                     "(el) => window.scrollTo(0, window.scrollY + el.getBoundingClientRect().top - 16)"
                 )
                 page.screenshot(path=out / "fault-analysis.png")
+            # The last six sensor samples have progressively shorter scheduled forecasts.
+            page.locator("#cursor").fill("142")
+            expect(page.locator("#forecastNote")).to_contain_text("+5 min")
+            expect(page.locator("#clock")).to_have_text("11:55")
+            page.locator("#play").click()
+            expect(page.locator("#clock")).to_have_text("12:00")
+            expect(page.locator("#forecastNote")).to_contain_text("End of episode")
+            expect(page.locator("#intervalLegend")).to_be_hidden()
+            expect(page.locator("#thermal polyline")).to_have_count(1)
+            hybrid_row = page.locator("#controls tr").filter(has_text="Hybrid predictive")
+            meter = page.locator("#kpis .metric").filter(has_text="Cooling electricity")
+            expect(meter.locator("strong")).to_have_text(
+                hybrid_row.locator("td").nth(1).inner_text()
+            )
+            expect(page.locator("#play")).to_contain_text("Replay")
+            page.locator("#play").click()
+            expect(page.locator("#clock")).to_have_text("00:05")
+            page.locator("#play").click()
+            expect(page.locator("#intervalLegend")).to_be_visible()
+            expect(page.locator("#thermal polyline")).to_have_count(2)
             page.set_viewport_size({"width": 390, "height": 844})
             page.evaluate("window.scrollTo(0,0)")
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
             assert not errors, errors
             browser.close()
             print(
-                "Browser passed desktop replay, fault injection, forecasts, tables and mobile layout."
+                "Browser passed fault injection, full replay, endpoint energy, restart and mobile layout."
             )
     finally:
         server.terminate()

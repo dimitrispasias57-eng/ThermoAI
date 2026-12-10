@@ -9,14 +9,14 @@
 | 27–45 s | Select Cooling degradation and Run simulation | “All three controllers now see the same disturbance. The hybrid watches whether its predictions agree with measurements and can fall back to a conservative rule after an alarm.” |
 | 45–60 s | Scroll to Strategy comparison and Alarm history | “I compare electricity with thermal violations and fallback decisions. If capacity collapses, a lower electricity reading can simply mean less heat was removed.” |
 | 60–76 s | Show forecast performance and the README ablation | “The hybrid reached 0.066 degrees mean room error at thirty minutes. Direct regression with matched physical features reached 0.065. The feature choice mattered more here than adding a residual architecture.” |
-| 76–90 s | Show the matched-setpoint control table and test commands | “A warmer conventional rule came within 0.06 kilowatt-hours of hybrid control over twelve hours. You can reproduce the experiments locally, including the negative results.” |
+| 76–90 s | Show the matched-endpoint comparison in the README | “I charged both controllers for the energy needed to bring the room and servers back to the same temperatures. The hybrid and the 25-degree rule finished about 0.009 kilowatt-hours apart on average.” |
 
 ## CV bullets
 
 - Built a CPU-based digital twin of data centre cooling with coupled thermal balances, numerical conservation and convergence tests, and five-minute synthetic telemetry for workload, weather and equipment-fault scenarios.
 - Trained and evaluated five forecasting approaches on chronological episodes. Achieved 0.066 °C synthetic room MAE at 30 minutes with a physics-guided residual model and measured 91.7% coverage for its nominal 90% interval.
 - Implemented finite-action predictive cooling control with capacity, slew-rate and temperature constraints, calibrated uncertainty margins and innovation-triggered fallback. Tested 168 paired controller replays across four operating conditions.
-- Delivered a typed FastAPI service, browser dashboard, non-root Docker image, dependency lock, CI workflow and a reproducible benchmark with 28 automated tests and 99.1% computational/backend statement coverage.
+- Delivered a typed FastAPI service, browser dashboard, non-root Docker image, dependency lock and CI workflow. Verified thermal balances, trained-model inference and published controller comparisons with automated tests exceeding 99% computational/backend statement coverage.
 
 ## LinkedIn announcement draft
 

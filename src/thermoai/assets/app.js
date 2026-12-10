@@ -167,12 +167,12 @@ function metrics(index) {
   );
 }
 
-function thermal(index, prediction) {
+function thermal(index, prediction, status = "") {
   const history = episode.points
     .slice(Math.max(0, index - 47), index + 1)
     .map((p) => [p.minute, p.room_c]);
   const last = history.at(-1),
-    future = prediction.path;
+    future = prediction?.path ?? [];
   const lower = future.map((p) => [last[0] + p.ahead_min, p.lower_c[0]]),
     upper = future.map((p) => [last[0] + p.ahead_min, p.upper_c[0]]);
   const line = [
@@ -183,7 +183,7 @@ function thermal(index, prediction) {
   const lo = Math.floor(Math.min(...values) * 2 - 0.5) / 2,
     hi = Math.ceil(Math.max(...values) * 2 + 0.5) / 2;
   const start = history[0][0],
-    end = line.at(-1)[0],
+    end = Math.max(start + 5, line.at(-1)[0]),
     x = (t) => 48 + ((t - start) / (end - start)) * 695,
     y = (v) => 183 - ((v - lo) / (hi - lo)) * 156;
   const coords = (pts) =>
@@ -209,15 +209,13 @@ function thermal(index, prediction) {
       time(t) +
       "</text>";
   }
-  svg +=
-    '<polygon points="' +
-    coords([last, ...upper, ...[...lower].reverse()]) +
-    '" fill="#d9def3"/><polyline points="' +
-    coords(history) +
-    '" fill="none" stroke="#007e72" stroke-width="2.8"/><polyline points="' +
-    coords(line) +
-    '" fill="none" stroke="#405995" stroke-width="2.5" stroke-dasharray="6 4"/><path d="M' +
-    x(last[0]) +
+  if (future.length) {
+    svg += '<polygon points="' + coords([last, ...upper, ...[...lower].reverse()]) +
+      '" fill="#d9def3"/><polyline points="' + coords(line) +
+      '" fill="none" stroke="#405995" stroke-width="2.5" stroke-dasharray="6 4"/>';
+  }
+  svg += '<polyline points="' + coords(history) +
+    '" fill="none" stroke="#007e72" stroke-width="2.8"/><path d="M' + x(last[0]) +
     ' 24 V183" stroke="#909eaa" stroke-dasharray="3 4"/><circle cx="' +
     x(last[0]) +
     '" cy="' +
@@ -227,12 +225,19 @@ function thermal(index, prediction) {
     '<g font-family="Segoe UI, sans-serif" font-size="12" fill="#526663">' +
     svg +
     "</g>";
-  byId("forecastNote").textContent =
-    "Fixed command · estimated room-holding load at +" +
-    future.at(-1).ahead_min +
-    " min: " +
-    fmt(future.at(-1).room_hold_demand_kw_th) +
-    " kW thermal." +
+  byId("forecastLegend").hidden = byId("intervalLegend").hidden = !future.length;
+  const note = byId("forecastNote");
+  const alarm = future.length > 0 && episode.points[index].alert;
+  note.classList.toggle("alarm-note", alarm);
+  if (!future.length) {
+    note.textContent = status;
+    return;
+  }
+  const horizon = future.at(-1);
+  note.textContent =
+    (alarm ? "Alarm active. Forecast and interval assume healthy equipment. " : "") +
+    "Fixed command · nominal room-holding load at +" + horizon.ahead_min +
+    " min: " + fmt(horizon.room_hold_demand_kw_th) + " kW thermal." +
     (prediction.outside_training_range ? " Outside training range." : "");
 }
 async function render() {
@@ -246,6 +251,10 @@ async function render() {
     ambient_c: p.ambient_c,
     command_kw: current.command_kw,
   }));
+  if (plan.length === 0) {
+    thermal(index, null, "End of episode. All measurements are included in the totals.");
+    return;
+  }
   try {
     const f = await request("forecast", {
       room_c: current.room_c,
@@ -255,7 +264,7 @@ async function render() {
     });
     if (token === forecastVersion) thermal(index, f);
   } catch (e) {
-    if (token === forecastVersion) byId("forecastNote").textContent = e.message;
+    if (token === forecastVersion) thermal(index, null, e.message);
   }
 }
 function pause() {
@@ -284,8 +293,8 @@ async function run(event) {
     ]);
     if (token !== revision) return;
     episode = e;
-    byId("cursor").max = e.points.length - 7;
-    byId("cursor").value = Math.min(71, e.points.length - 7);
+    byId("cursor").max = e.points.length - 1;
+    byId("cursor").value = Math.min(71, e.points.length - 1);
     rows(
       "controls",
       Object.entries(c).map(([k, v]) => [
@@ -335,7 +344,10 @@ byId("play").onclick = () => {
     return;
   }
   const slider = byId("cursor");
-  if (+slider.value >= +slider.max) slider.value = 0;
+  if (+slider.value >= +slider.max) {
+    slider.value = 0;
+    render();
+  }
   byId("play").textContent = "Ⅱ Pause";
   timer = setInterval(() => {
     if (+slider.value >= +slider.max) {

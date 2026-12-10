@@ -74,12 +74,16 @@ Python, NumPy and an explicit midpoint integrator implement the thermal plant. S
 uv run python experiments/run.py --export experiments/output/episode.csv --seed 240 --scenario degradation
 uv run python experiments/run.py --output experiments/output/regenerated
 uv run python experiments/verify_release.py experiments/output/regenerated
+uv run python experiments/dashboard_forecast.py
+uv run python experiments/matched_endpoint.py
 uv run pytest --cov=thermoai --cov-fail-under=85
 uv run ruff check .
 uv run ruff format --check .
 ```
 
 The second command trains from scratch, calibrates intervals, evaluates multi-step forecasts and compares controllers on paired disturbances. The third compares every weight and scientific metric with the packaged release on the reference runtime. Machine timings are excluded. Dataset splits, units and conventions are in the [data card](datasets/README.md). Browser and packaging checks are in the [deployment guide](docs/deployment.md).
+
+The dashboard forecast check measures the plan a reviewer sees during replay: the current command held constant for up to 30 minutes. In 112 healthy test windows the default model had 0.048 °C room MAE. Under 90% capacity loss the healthy interval covered 0 of 112 paired windows. An active detector alarm flags that limitation on the chart. The final replay sample includes the complete energy meter reading. [Forecast and cooling-load evidence](docs/technical-report.md#forecasts-as-displayed-in-the-dashboard)
 
 ## API examples
 

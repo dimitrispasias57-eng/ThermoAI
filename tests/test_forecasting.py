@@ -2,9 +2,22 @@ from copy import deepcopy
 
 import numpy as np
 import pytest
+from fastapi.testclient import TestClient
 
+from experiments.dashboard_forecast import score_origin
+from thermoai.api import app
 from thermoai.data import inputs, simulate
 from thermoai.models import MODELS, Twin, calibrate, features, fit, rollout_errors
+
+
+def test_dashboard_score_ignores_future_feedback_and_realised_states():
+    episode = simulate(inputs(240), excite=True)
+    with TestClient(app) as client:
+        original = score_origin(client, episode, 48)
+        episode.command[48:] = 0
+        episode.truth[49:] = 0
+        episode.observed[49:] = 0
+        assert score_origin(client, episode, 48) == original
 
 
 def test_retraining_and_held_out_calibration():

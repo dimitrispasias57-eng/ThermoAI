@@ -6,6 +6,8 @@ From a clean checkout, install uv, then run `uv sync --frozen --python 3.12`. Th
 
 Start with `uv run --frozen --no-dev uvicorn thermoai.api:app --host 127.0.0.1 --port 8000`. Keep that terminal open. Ctrl+C stops it. On Windows, an existing checkout environment can start directly with `.\.venv\Scripts\python.exe -m uvicorn thermoai.api:app --host 127.0.0.1 --port 8000`. The browser entry is [localhost](http://127.0.0.1:8000). If another service occupies 8000, choose a different port and use it in the URL and example client.
 
+For Windows directories synchronised by OneDrive, use `uv sync --frozen --link-mode copy --python 3.12` if package installation reports incompatible hardlinks (OS error 396). This uses copies from the package cache.
+
 The dashboard, models and OpenAPI JSON are served from the local process. The optional Swagger UI at /docs loads its JavaScript and stylesheet from a CDN. Native runs emit structured request records to the server logger. The service is stateless across HTTP calls. Scenario parameters configure each run. Plant constants, training splits and controller settings live in the versioned Python modules. Updating them requires regenerating the benchmark and checking the report.
 
 ## Container deployment

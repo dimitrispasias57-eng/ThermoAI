@@ -61,7 +61,20 @@ The synthetic equations favour physically chosen interactions. On normal operati
 
 The nominal 90% bands use the calibration set's 90th percentile absolute errors separately for each horizon and state. Held-out 30-minute hybrid coverage was 91.7% for room and 90.3% for server. They are empirical marginal bands. Joint six-step coverage, conditional safety and coverage under changed plant parameters require separate evidence.
 
-## Control and energy
+### Forecasts as displayed in the dashboard
+
+The dashboard holds the last applied cooling command. To test that exact plan, we branched the synthetic plant from its true room and server states at each origin and requested a six-step forecast through the API using the held, noisy sensor readings available at that instant. The branch and forecast received the same fixed command and scheduled weather and IT load. Only the reference branch received the actual equipment efficiency. Future feedback commands and future observed states were excluded. We used the default hybrid controller to reach each origin.
+
+Each of the 14 release seeds contributed eight non-overlapping 30-minute windows from hours 4–8. The healthy and failure runs used identical clock times and exogenous schedules. During the failure windows, cooling capacity was reduced by 90%.
+
+| Operating condition | Room MAE at 30 min | Server MAE at 30 min | Room inside nominal 90% interval | Room-holding load bias |
+|---|---:|---:|---:|---:|
+| Healthy | 0.048 °C | 0.051 °C | 109/112 | −13.39 kW thermal |
+| Active capacity failure | 18.406 °C | 13.589 °C | 0/112 | +47.60 kW thermal |
+
+Load bias is forecast minus reference. The reference is the positive instantaneous heat extraction required to hold the final room temperature under the detailed plant's balance. The displayed estimate uses the nominal conductances at the predicted state. Accurate healthy temperature forecasts still underestimated holding load in this sample. The equipment detector and forecast serve different purposes: an active alarm marks a forecast that can become unreliable. A missed alarm can leave that warning absent. These estimates apply to the specified simulation, operating policy and hours. [Per-seed results](../benchmarks/dashboard_forecast.json) · [Reproduction script](../experiments/dashboard_forecast.py)
+
+## Controller comparison
 
 The predictive controllers enumerate 25 requested capacities at each decision, simulate six ramp-limited steps toward each capacity, and apply the first action of the lowest-cost feasible sequence. Cost is predicted electrical kWh plus 2 kWh/K² times squared terminal room deviation from 25 °C. Both enforce temperature limits on predictions. The hybrid tightens them using calibrated radii, screens candidate features against the training ranges and checks measured innovations. A learned alarm holds the conservative rule for six steps after the latest alarm. Missing channels and out-of-domain observations also select fallback. Infeasibility invokes maximum capacity at high temperature or the rule at lower temperature. The rule includes workload feedforward, envelope compensation and proportional correction to 22 °C. Ramp limits always apply. These are finite-action receding-horizon controllers. [Rawlings, Mayne and Diehl, *Model Predictive Control*](https://sites.engineering.ucsb.edu/~jbraw/mpc/)
 

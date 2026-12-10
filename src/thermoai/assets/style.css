@@ -322,6 +322,10 @@ article {
   background: #d9dff2;
   height: 8px;
 }
+.footnote.alarm-note {
+  color: #854416;
+  font-weight: 600;
+}
 #thermal {
   width: 100%;
   display: block;

@@ -105,8 +105,9 @@
             </select>
           </div>
           <div class="legend">
-            <span><i></i>Sensor</span><span><i class="dashed"></i>Forecast</span
-            ><span><i class="band"></i>90% interval</span>
+            <span><i></i>Sensor</span>
+            <span id="forecastLegend"><i class="dashed"></i>Forecast</span>
+            <span id="intervalLegend"><i class="band"></i>90% healthy interval</span>
           </div>
           <svg
             id="thermal"
@@ -121,7 +122,7 @@
               id="cursor"
               type="range"
               min="0"
-              max="137"
+              max="143"
               value="71"
             /><span id="cursorTime"></span>
           </div>
