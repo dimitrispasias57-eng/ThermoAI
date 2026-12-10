@@ -23,7 +23,7 @@ from .responses import Alert, DiagnosticResult, ForecastResult, OperatingMetrics
 
 app = FastAPI(
     title="ThermoAI · Thermal laboratory",
-    version="1.0.0",
+    version="1.0.1",
     description="Synthetic cooling experiments. Powers in kW, temperatures in °C, times in minutes.",
 )
 logger = logging.getLogger("uvicorn.error")

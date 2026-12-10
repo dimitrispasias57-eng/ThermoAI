@@ -30,3 +30,7 @@ Corrected the dashboard cursor to reach the final sensor reading. The forecast s
 
 Installed from a clean clone, regenerated all reference experiments, and ran all 33 tests on Windows and Linux. Verified a wheel installation using only locked runtime dependencies, rebuilt the non-root Compose service, and exercised full replay in Edge and Chromium. The desktop preview runs on loopback. GitHub hosting and field trials are outside this local release.
 
+## Patch release 1.0.1
+
+Pinned checkout and setup-uv to Node.js 24 releases. Added the main-branch CI badge and release link to the README and linked the verified hosted run from the project status and audit. Updated the package, lockfile, dashboard and OpenAPI version for the wheel rebuild.
+

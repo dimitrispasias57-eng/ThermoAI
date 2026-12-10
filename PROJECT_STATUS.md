@@ -1,6 +1,6 @@
 # Project status
 
-**Release 1.0 · local research demonstrator verified**
+**Release 1.0.1** includes the Node.js 24 CI actions, the README status badge and release link, and the hosted verification record.
 
 All 56 healthy controller replays met the endpoint checks. After recovery, the hybrid used 0.009 kWh less than the 25 °C rule on average, with a paired interval spanning zero. [Matched-endpoint report](docs/matched-endpoint.md)
 
