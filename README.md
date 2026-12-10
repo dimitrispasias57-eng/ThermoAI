@@ -1,5 +1,7 @@
 # ThermoAI
 
+[![CI status on main](https://github.com/dimitrispasias57-eng/ThermoAI/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/dimitrispasias57-eng/ThermoAI/actions/workflows/verify.yml?query=branch%3Amain) · [Release v1.0.0](https://github.com/dimitrispasias57-eng/ThermoAI/releases/tag/v1.0.0)
+
 **Physics-Guided AI Digital Twin for Intelligent Data Centre Cooling and Energy Optimisation**
 
 How much cooling can an operator defer before the room exceeds its temperature limit? ThermoAI lets an engineer replay the same workload, weather and equipment fault under three controllers, then inspect electricity use alongside temperature violations. It runs locally on a CPU with trained models, an interactive dashboard and a reproducible synthetic benchmark.

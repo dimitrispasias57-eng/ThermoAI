@@ -16,7 +16,7 @@ All 56 healthy controller replays met the endpoint checks. After recovery, the h
 | 7 · Presentation | README, technical report, system diagram, PDF case study, two screenshots, demonstration script and career/interview materials |
 | 8 · Assessment | Repeated benchmark, standalone HTTP audit on two deployments, documented five-perspective review |
 
-The GitHub workflow has been verified through its component checks locally. A hosted run requires a repository on GitHub. All publication and external communication remain under the project owner's control.
+GitHub Actions passed on `main` at commit `b7089c3` after the workflow moved to Node.js 24 actions. All 33 tests passed with 99.09% backend and computational statement coverage. [Verified CI run](https://github.com/dimitrispasias57-eng/ThermoAI/actions/runs/48536896956)
 
 The flagship result is the ablation comparison. The simulator supports a large correction to nominal physics and a very small healthy energy difference between the hybrid and a conventional rule with a comparable setpoint. Field validation is a separate research milestone. [Release audit](docs/audit.md)
 

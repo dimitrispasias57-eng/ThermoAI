@@ -15,7 +15,9 @@ The numerical reference uses a separately assembled ODE and SciPy's adaptive sol
 | Distribution | Built wheel includes numeric artifacts, dashboard assets and MIT licence. Compose built with pinned base digests, ran as UID 10001 with a read-only root filesystem and passed health and HTTP checks |
 | Publication materials | Dashboard screenshots came from the live service. One-page case study rendered and text-extracted. README metrics cross-checked against the saved benchmark |
 
-Reproduce the external checks with `uv run python experiments/audit_api.py http://127.0.0.1:8000`. Reproduction, browser and container commands are in the [deployment guide](deployment.md). The checked-in workflow is ready for its first hosted run after publication.
+GitHub Actions verified commit `b7089c3` on a hosted Ubuntu runner. Ruff, all 33 tests, the dependency audit, Chromium replay, Docker Compose health checks and all 18 API stress replays passed. The run recorded 99.09% backend and computational statement coverage and zero check annotations. [Verified CI run](https://github.com/dimitrispasias57-eng/ThermoAI/actions/runs/48536896956)
+
+Reproduce the external checks with `uv run python experiments/audit_api.py http://127.0.0.1:8000`. Reproduction, browser and container commands are in the [deployment guide](deployment.md).
 
 The final rehearsal used a clean Git clone. A new locked environment regenerated the release weights and benchmark. A separate runtime-only environment installed the built wheel and served its dashboard, forecast example and 18 stressed HTTP replays. A fresh Compose build passed the same audit. A conditional forecast check branched the plant from each dashboard origin under the displayed command. The nominal healthy interval contained 109 of 112 healthy room temperatures and zero of 112 temperatures under severe capacity loss. [Forecast results](../benchmarks/dashboard_forecast.json)
 
