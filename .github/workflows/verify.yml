@@ -1,0 +1,23 @@
+name: Verify ThermoAI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.13"
+      - run: uv sync --frozen --python 3.12
+      - run: uv run --frozen ruff check . && uv run --frozen ruff format --check .
+      - run: uv run --frozen pytest --cov=thermoai --cov-fail-under=85
+      - run: uv export --frozen --no-dev --no-emit-project -o /tmp/runtime.txt && uv run pip-audit --disable-pip --no-deps -r /tmp/runtime.txt
+      - run: uv run playwright install --with-deps chromium
+      - run: uv run python experiments/browser_check.py
+      - run: docker compose up --build --wait --wait-timeout 180
+      - run: curl --fail http://127.0.0.1:8000/health
+      - if: always()
+        run: docker compose down
+

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#122a32" />
+    <link rel="icon" href="data:," />
+    <title>ThermoAI | Thermal laboratory</title>
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script defer src="/assets/app.js"></script>
+  </head>
+  <body>
+    <aside>
+      <a class="brand" href="#overview"
+        ><span class="mark" aria-hidden="true">∿</span>Thermo<span>AI</span></a
+      >
+      <div class="workspace">THERMAL LABORATORY</div>
+      <nav aria-label="Workspace">
+        <a href="#overview">◫ &nbsp; Twin overview</a
+        ><a href="#telemetry">⌁ &nbsp; Thermal telemetry</a
+        ><a href="#experiments">≋ &nbsp; Experiments</a
+        ><a href="#diagnostics">◎ &nbsp; Diagnostics</a>
+      </nav>
+      <div class="aside-foot">
+        <i></i> Local simulation<br /><small>Research environment · v1.0</small>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <span>Laboratory &nbsp; / &nbsp; <b>Cooling system</b></span
+        ><a href="/docs">API reference ↗</a>
+      </header>
+      <section id="overview">
+        <div class="intro">
+          <div>
+            <div class="eyebrow"><span class="line"></span> DIGITAL TWIN</div>
+            <h1>Cooling overview</h1>
+            <p>Thermal response and energy use in a simulated data centre.</p>
+          </div>
+          <div class="clock">
+            <small>SIMULATION TIME</small><strong id="clock">—</strong>
+          </div>
+        </div>
+        <form id="settings">
+          <label
+            >Operating scenario<select id="scenario">
+              <option value="normal">Normal operation</option>
+              <option value="degradation">Cooling degradation</option>
+              <option value="heat_surge">Heat surge</option>
+              <option value="sensor_bias">Sensor bias</option>
+              <option value="failure">Cooling failure</option>
+              <option value="heatwave">Heatwave</option>
+            </select></label
+          ><label
+            >Control strategy<select id="strategy">
+              <option value="hybrid">Hybrid predictive</option>
+              <option value="physics">Physics predictive</option>
+              <option value="rule">Rule-based</option>
+            </select></label
+          ><label
+            >IT load multiplier<input
+              type="number"
+              id="load"
+              step=".05"
+              min=".65"
+              max="1.45"
+              value="1.00"
+              required /></label
+          ><label
+            >Ambient offset · °C<input
+              type="number"
+              id="offset"
+              step="1"
+              min="-10"
+              max="15"
+              value="0"
+              required /></label
+          ><label
+            >Seed<input
+              type="number"
+              id="seed"
+              min="0"
+              max="19999"
+              value="57"
+              required /></label
+          ><button id="run">Run simulation →</button>
+        </form>
+        <div id="status" role="status">Loading local experiment…</div>
+        <div id="kpis" class="kpis"></div>
+      </section>
+      <section id="telemetry" class="tele-grid">
+        <article class="chart-card">
+          <div class="card-heading">
+            <div>
+              <div class="eyebrow">THERMAL RESPONSE</div>
+              <h2>Room temperature</h2>
+            </div>
+            <label class="sr" for="model">Forecast model</label
+            ><select id="model">
+              <option value="hybrid">Hybrid forecast</option>
+              <option value="physics">Physics only</option>
+              <option value="ridge">Ridge</option>
+              <option value="neural">Neural network</option>
+              <option value="persistence">Persistence</option>
+            </select>
+          </div>
+          <div class="legend">
+            <span><i></i>Sensor</span><span><i class="dashed"></i>Forecast</span
+            ><span><i class="band"></i>90% interval</span>
+          </div>
+          <svg
+            id="thermal"
+            viewBox="0 0 760 220"
+            role="img"
+            aria-label="Room temperature history and conditional forecast in degrees Celsius"
+          ></svg>
+          <div class="playback">
+            <button type="button" id="play" class="secondary">▶ Replay</button
+            ><label class="sr" for="cursor">Replay minute</label
+            ><input
+              id="cursor"
+              type="range"
+              min="0"
+              max="137"
+              value="71"
+            /><span id="cursorTime"></span>
+          </div>
+          <div class="footnote" id="forecastNote"></div>
+        </article>
+        <article class="panel">
+          <div class="eyebrow">PLANT TELEMETRY</div>
+          <h2>Thermal balance</h2>
+          <div class="plant-rows" id="plant"></div>
+          <div class="panel-bottom" id="sensorQuality"></div>
+        </article>
+      </section>
+      <section id="experiments">
+        <div class="section-title">
+          <div>
+            <div class="eyebrow">EXPERIMENTS</div>
+            <h2>Strategy comparison</h2>
+          </div>
+          <span class="meta">Paired full-episode replay</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Controller</th>
+                <th>Cooling electricity</th>
+                <th>Delivered cooling</th>
+                <th>PUE proxy</th>
+                <th>Violation time</th>
+                <th>Fallback steps</th>
+              </tr>
+            </thead>
+            <tbody id="controls"></tbody>
+          </table>
+        </div>
+        <div class="section-title">
+          <div>
+            <div class="eyebrow">HELD-OUT EVALUATION</div>
+            <h2>Forecast performance</h2>
+          </div>
+          <span class="meta">30-minute horizon · 14 episodes</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Room MAE</th>
+                <th>Server RMSE</th>
+                <th>Hot / high-load MAE¹</th>
+                <th>Room coverage</th>
+              </tr>
+            </thead>
+            <tbody id="models"></tbody>
+          </table>
+        </div>
+        <p class="note">
+          ¹ Room temperature error under the weather and workload stress test.
+          Coverage uses healthy calibration episodes.
+        </p>
+      </section>
+      <section id="diagnostics">
+        <div class="section-title">
+          <div>
+            <div class="eyebrow">DIAGNOSTICS</div>
+            <h2>Alarm history</h2>
+          </div>
+          <span class="meta">Through replay cursor</span>
+        </div>
+        <div id="alerts"></div>
+      </section>
+      <footer>
+        ThermoAI &nbsp; / &nbsp; All readings and experiments are synthetic.
+      </footer>
+    </main>
+  </body>
+</html>

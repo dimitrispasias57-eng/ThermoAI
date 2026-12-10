@@ -1,16 +1,18 @@
 [build-system]
-requires = ["setuptools>=75"]
+requires = ["setuptools==84.2.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "thermoai-twin"
 version = "1.0.0"
 description = "Physics-guided data centre cooling research demonstrator"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12,<3.13"
 dependencies = ["numpy>=2.1,<3", "scikit-learn>=1.6,<2", "fastapi>=0.116,<1", "uvicorn>=0.35,<1"]
 
 [dependency-groups]
-dev = ["pytest>=8", "pytest-cov>=6", "httpx>=0.28", "ruff>=0.11", "pip-audit>=2.9", "playwright>=1.50", "build>=1.2"]
+dev = ["pytest>=8", "pytest-cov>=6", "httpx2>=2", "ruff>=0.11", "pip-audit>=2.9", "playwright>=1.50", "build>=1.2"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

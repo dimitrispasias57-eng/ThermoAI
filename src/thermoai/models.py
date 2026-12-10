@@ -19,14 +19,18 @@ Bundle = dict[str, Any]
 
 
 def features(state: Array, it: Array, ambient: Array, command: Array) -> Array:
-    return np.stack(np.broadcast_arrays(state[..., 0], state[..., 1], it, ambient, command), axis=-1)
+    return np.stack(
+        np.broadcast_arrays(state[..., 0], state[..., 1], it, ambient, command), axis=-1
+    )
 
 
 def design(x: Array, extended: bool) -> Array:
     if not extended:
         return x
     room, server, it, ambient, command = x.T
-    return np.column_stack((x, (server - room) * it / 100, command * np.maximum(ambient - 25, 0) / 100))
+    return np.column_stack(
+        (x, (server - room) * it / 100, command * np.maximum(ambient - 25, 0) / 100)
+    )
 
 
 def physics(x: Array) -> Array:
@@ -34,9 +38,13 @@ def physics(x: Array) -> Array:
 
 
 def fit(episodes: list[Episode]) -> Bundle:
-    x = np.concatenate([features(e.observed[:-1], e.inputs.it, e.inputs.ambient, e.command) for e in episodes])
+    x = np.concatenate(
+        [features(e.observed[:-1], e.inputs.it, e.inputs.ambient, e.command) for e in episodes]
+    )
     y = np.concatenate([e.observed[1:] for e in episodes])
-    valid = np.concatenate([~(e.inputs.missing[:-1] | e.inputs.missing[1:]).any(axis=1) for e in episodes])
+    valid = np.concatenate(
+        [~(e.inputs.missing[:-1] | e.inputs.missing[1:]).any(axis=1) for e in episodes]
+    )
     x, y = x[valid], y[valid]
     bundle: Bundle = {"version": 1, "domain": [x.min(axis=0).tolist(), x.max(axis=0).tolist()]}
     for name in ("ridge", "neural", "hybrid", "extended_ridge"):
@@ -46,11 +54,19 @@ def fit(episodes: list[Episode]) -> Bundle:
         target = y - (physics(x) if name == "hybrid" else x[:, :2])
         weights = {"mean": mean.tolist(), "scale": scale.tolist()}
         if name == "neural":
-            model = MLPRegressor(hidden_layer_sizes=(16,), activation="tanh", solver="lbfgs",
-                                 max_iter=650, tol=1e-5, random_state=17)
+            model = MLPRegressor(
+                hidden_layer_sizes=(16,),
+                activation="tanh",
+                solver="lbfgs",
+                max_iter=2200,
+                tol=5e-5,
+                random_state=17,
+            )
             with threadpool_limits(1):
                 model.fit(z, target)
-            weights.update(w=[a.tolist() for a in model.coefs_], b=[a.tolist() for a in model.intercepts_])
+            weights.update(
+                w=[a.tolist() for a in model.coefs_], b=[a.tolist() for a in model.intercepts_]
+            )
         else:
             reg = Ridge(alpha=2).fit(z, target)
             weights.update(w=reg.coef_.T.tolist(), b=reg.intercept_.tolist())
@@ -63,8 +79,14 @@ class Twin:
         self.bundle = bundle
         self.weights = {}
         for name in ("ridge", "neural", "hybrid", "extended_ridge"):
-            self.weights[name] = {k: ([np.array(a) for a in v] if name == "neural" and k in ("w", "b")
-                                      else np.array(v)) for k, v in bundle[name].items()}
+            self.weights[name] = {
+                k: (
+                    [np.array(a) for a in v]
+                    if name == "neural" and k in ("w", "b")
+                    else np.array(v)
+                )
+                for k, v in bundle[name].items()
+            }
 
     def step(self, x: Array, name: str) -> Array:
         if name == "persistence":
@@ -93,14 +115,18 @@ def rollout_errors(twin: Twin, episodes: list[Episode], name: str) -> Array:
         path = []
         for h in range(HORIZON):
             j = slice(h, h + n)
-            state = twin.step(features(state, e.inputs.it[j], e.inputs.ambient[j], e.command[j]), name)
-            path.append(state - e.truth[h + 1:h + 1 + n])
+            state = twin.step(
+                features(state, e.inputs.it[j], e.inputs.ambient[j], e.command[j]), name
+            )
+            path.append(state - e.truth[h + 1 : h + 1 + n])
         errors.append(np.stack(path, axis=1))
     return np.concatenate(errors)
 
 
 def calibrate(twin: Twin, validation: list[Episode]) -> None:
-    twin.bundle["radius"] = {name: np.quantile(abs(rollout_errors(twin, validation, name)),
-                                               0.9, axis=0, method="higher").tolist()
-                             for name in MODELS}
-
+    twin.bundle["radius"] = {
+        name: np.quantile(
+            abs(rollout_errors(twin, validation, name)), 0.9, axis=0, method="higher"
+        ).tolist()
+        for name in MODELS
+    }
