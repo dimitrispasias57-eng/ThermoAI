@@ -20,3 +20,7 @@ The provisional 120–133 cohort exposed sustained degradation that could remain
 
 Validated the dashboard in Edge and captured both screenshots. Executed tests on Windows and in a fresh Linux environment. Built and ran the pinned Compose image under a dedicated local WSL verification distribution. Checked the non-root identity, health endpoint and forecast client. The release image carries application assets and models. The standalone example script runs from the source checkout or can be piped into the container. Documented matched-setpoint results, terminal heat inventory, event misses and structural sensitivity.
 
+## Matched thermal endpoints
+
+Extended all four healthy operating policies with the same six-hour recovery at 100 kW IT and 24 °C ambient. All 56 replays met the two-node, stored-energy and actuator endpoint checks. Resampled complete paired episodes to quantify variation. Added equilibrium metering, actuator continuity, offsetting node errors and full-result regeneration tests. The 32-test Windows suite passed with 99.09% backend and computational statement coverage. [Results and protocol](docs/matched-endpoint.md)
+

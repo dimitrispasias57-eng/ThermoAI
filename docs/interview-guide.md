@@ -37,7 +37,7 @@ It considers 25 capacity targets, ramps commands toward each target, propagates 
 
 ### Did the AI save energy?
 
-Healthy hybrid consumption averaged 305.53 kWh, compared with 319.22 kWh for the 22 °C conventional rule. The warmer 25 °C rule used 305.59 kWh with the same observed violation time. Their final stored heat is also similar. At this resolution the results provide little basis for an incremental AI energy claim. To estimate practical value I would enforce matched terminal energy, compare equal-service controls and add scenario-level confidence intervals and metered data.
+Healthy hybrid consumption averaged 305.53 kWh, compared with 319.22 kWh for the 22 °C conventional rule. The warmer 25 °C rule used 305.59 kWh with the same observed violation time. I then metered a common six-hour recovery to match room and server temperatures. Across 14 paired scenarios, hybrid minus warm-rule electricity averaged −0.009 kWh, with a 95% bootstrap interval of −0.314 to +0.312 kWh. This leaves little basis for claiming incremental AI energy savings. Metered data from another plant would test whether the result transfers. [Experiment details](matched-endpoint.md)
 
 ### Why does physics-only control sometimes violate constraints?
 

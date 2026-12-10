@@ -92,4 +92,6 @@ Healthy false alarm rates were 0.74% learned and 0.45% statistical per interval.
 
 ## Validation boundary
 
+A follow-up on the same healthy cohort added a common metered recovery to match both terminal temperatures. Hybrid and 25 °C conventional control differed by 0.009 kWh over the combined 18 hours. The paired interval spans zero. [Matched-endpoint experiment](matched-endpoint.md)
+
 Both the plant and nominal model belong to the same reduced-order family. There is no CFD or instrumented-site validation, continuous-time safety guarantee, actuator wear model or independently forecast weather. A useful next experiment would compare the same controllers with the same thermal endpoint inside a higher-fidelity simulator, then identify conductance from measured step responses before attempting a site-specific forecast.

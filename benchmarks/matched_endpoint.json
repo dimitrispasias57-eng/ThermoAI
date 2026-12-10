@@ -1,0 +1,971 @@
+{
+  "protocol": {
+    "active_steps": 144,
+    "recovery_steps": 72,
+    "step_seconds": 300.0,
+    "recovery_it_kw": 100.0,
+    "recovery_ambient_and_room_target_c": 24.0,
+    "state_tolerance_c": 0.001,
+    "storage_tolerance_kwh_th": 0.001,
+    "command_tolerance_kw": 0.001,
+    "bootstrap_seed": 20261210,
+    "bootstrap_draws": 20000
+  },
+  "means": {
+    "rule": {
+      "active_kwh": 319.22150900760744,
+      "recovery_kwh": 161.70252501916158,
+      "total_kwh": 480.92403402676894,
+      "active_violation_min": 0.0,
+      "recovery_violation_min": 0.0
+    },
+    "warm_rule": {
+      "active_kwh": 305.5931733571555,
+      "recovery_kwh": 165.02076610233192,
+      "total_kwh": 470.6139394594873,
+      "active_violation_min": 0.0,
+      "recovery_violation_min": 0.0
+    },
+    "physics": {
+      "active_kwh": 303.02289814352207,
+      "recovery_kwh": 165.45424789425482,
+      "total_kwh": 468.4771460377769,
+      "active_violation_min": 4.285714285714286,
+      "recovery_violation_min": 0.0
+    },
+    "hybrid": {
+      "active_kwh": 305.5348138589828,
+      "recovery_kwh": 165.06988476194428,
+      "total_kwh": 470.6046986209271,
+      "active_violation_min": 0.0,
+      "recovery_violation_min": 0.0
+    }
+  },
+  "paired_comparisons": {
+    "rule": {
+      "hybrid_minus_baseline_mean_kwh": -10.319335405841912,
+      "paired_bootstrap_95pct_kwh": [
+        -10.846501331775857,
+        -9.809645318356914
+      ],
+      "hybrid_lower_count": 14,
+      "hybrid_higher_count": 0
+    },
+    "warm_rule": {
+      "hybrid_minus_baseline_mean_kwh": -0.009240838560271771,
+      "paired_bootstrap_95pct_kwh": [
+        -0.3144686978086055,
+        0.3118157079044782
+      ],
+      "hybrid_lower_count": 9,
+      "hybrid_higher_count": 5
+    },
+    "physics": {
+      "hybrid_minus_baseline_mean_kwh": 2.1275525831501705,
+      "paired_bootstrap_95pct_kwh": [
+        1.499259595265051,
+        2.793185051385541
+      ],
+      "hybrid_lower_count": 0,
+      "hybrid_higher_count": 14
+    }
+  },
+  "scenarios": [
+    {
+      "seed": 240,
+      "endpoint_check": {
+        "max_node_error_c": 3.9117897898677256e-07,
+        "room_spread_c": 3.0810691242777466e-07,
+        "server_spread_c": 5.497683730482095e-07,
+        "storage_spread_kwh_th": 1.6830208107165845e-06,
+        "command_error_kw": 3.2651168027086896e-06
+      },
+      "policies": {
+        "rule": {
+          "active_kwh": 277.1582435140493,
+          "recovery_kwh": 161.6418758964253,
+          "total_kwh": 438.80011941047457,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            23.999999780771404,
+            35.71352035848635
+          ],
+          "terminal_command_kw": 99.9999967348832,
+          "terminal_storage_change_kwh_th": 9.972723325033526
+        },
+        "warm_rule": {
+          "active_kwh": 264.8777613339392,
+          "recovery_kwh": 164.97163588741066,
+          "total_kwh": 429.8493972213498,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.000000072194652,
+            35.71352087848534
+          ],
+          "terminal_command_kw": 100.0000010752428,
+          "terminal_storage_change_kwh_th": 9.97272491692053
+        },
+        "physics": {
+          "active_kwh": 263.2342090456794,
+          "recovery_kwh": 165.30543666233027,
+          "total_kwh": 428.53964570800963,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.000000088878316,
+            35.71352090825472
+          ],
+          "terminal_command_kw": 100.0000013237237,
+          "terminal_storage_change_kwh_th": 9.972725008054336
+        },
+        "hybrid": {
+          "active_kwh": 264.4926326174712,
+          "recovery_kwh": 165.17020481440912,
+          "total_kwh": 429.66283743188035,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.000000083448615,
+            35.71352089856626
+          ],
+          "terminal_command_kw": 100.00000124285555,
+          "terminal_storage_change_kwh_th": 9.972724978394806
+        }
+      }
+    },
+    {
+      "seed": 244,
+      "endpoint_check": {
+        "max_node_error_c": 3.757496287448703e-07,
+        "room_spread_c": 3.9646917926461356e-07,
+        "server_spread_c": 7.074369321458107e-07,
+        "storage_spread_kwh_th": 2.1656958790750025e-06,
+        "command_error_kw": 3.1363301928877263e-06
+      },
+      "policies": {
+        "rule": {
+          "active_kwh": 351.22853444036286,
+          "recovery_kwh": 162.2016399017754,
+          "total_kwh": 513.4301743421382,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            23.999999814112343,
+            35.713520417978025
+          ],
+          "terminal_command_kw": 99.99999723145193,
+          "terminal_storage_change_kwh_th": 2.2928376408848257
+        },
+        "warm_rule": {
+          "active_kwh": 336.20458810513446,
+          "recovery_kwh": 165.50181774543012,
+          "total_kwh": 501.7064058505646,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.00000015363398,
+            35.713521023801015
+          ],
+          "terminal_command_kw": 100.0000022881727,
+          "terminal_storage_change_kwh_th": 2.2928394955071942
+        },
+        "physics": {
+          "active_kwh": 332.6757152352093,
+          "recovery_kwh": 166.22448679681574,
+          "total_kwh": 498.90020203202505,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.000000210581522,
+            35.71352112541496
+          ],
+          "terminal_command_kw": 100.00000313633019,
+          "terminal_storage_change_kwh_th": 2.2928398065807047
+        },
+        "hybrid": {
+          "active_kwh": 335.4649791414436,
+          "recovery_kwh": 165.7711852903845,
+          "total_kwh": 501.2361644318281,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.00000017812501,
+            35.71352106750141
+          ],
+          "terminal_command_kw": 100.00000265293389,
+          "terminal_storage_change_kwh_th": 2.292839629288397
+        }
+      }
+    },
+    {
+      "seed": 248,
+      "endpoint_check": {
+        "max_node_error_c": 5.452181497389574e-07,
+        "room_spread_c": 3.223792148787652e-07,
+        "server_spread_c": 5.752350276111429e-07,
+        "storage_spread_kwh_th": 1.7609826166165021e-06,
+        "command_error_kw": 4.550860580820881e-06
+      },
+      "policies": {
+        "rule": {
+          "active_kwh": 357.1620407812496,
+          "recovery_kwh": 161.2779198440108,
+          "total_kwh": 518.4399606252604,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            23.999999694443158,
+            35.71352020444718
+          ],
+          "terminal_command_kw": 99.99999544913942,
+          "terminal_storage_change_kwh_th": 5.52313580031073
+        },
+        "warm_rule": {
+          "active_kwh": 342.5040911681374,
+          "recovery_kwh": 164.55762366056916,
+          "total_kwh": 507.06171482870656,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.000000016822373,
+            35.713520779682206
+          ],
+          "terminal_command_kw": 100.00000025054675,
+          "terminal_storage_change_kwh_th": 5.523137561293346
+        },
+        "physics": {
+          "active_kwh": 339.8055383144482,
+          "recovery_kwh": 164.61237955652948,
+          "total_kwh": 504.4179178709777,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            23.99999998257189,
+            35.71352071856761
+          ],
+          "terminal_command_kw": 99.99999974043159,
+          "terminal_storage_change_kwh_th": 5.52313737420156
+        },
+        "hybrid": {
+          "active_kwh": 344.1091960959943,
+          "recovery_kwh": 164.0916687397369,
+          "total_kwh": 508.2008648357312,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            23.99999996559094,
+            35.713520688267764
+          ],
+          "terminal_command_kw": 99.99999948752307,
+          "terminal_storage_change_kwh_th": 5.523137281443843
+        }
+      }
+    },
+    {
+      "seed": 252,
+      "endpoint_check": {
+        "max_node_error_c": 3.852078265254022e-07,
+        "room_spread_c": 3.5075788318295054e-07,
+        "server_spread_c": 6.258722962115826e-07,
+        "storage_spread_kwh_th": 1.915999868984386e-06,
+        "command_error_kw": 3.215276493051533e-06
+      },
+      "policies": {
+        "rule": {
+          "active_kwh": 354.0829814576446,
+          "recovery_kwh": 162.61354525763713,
+          "total_kwh": 516.6965267152817,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            23.999999865124305,
+            35.71352050900086
+          ],
+          "terminal_command_kw": 99.99999799120685,
+          "terminal_storage_change_kwh_th": 5.632510046007413
+        },
+        "warm_rule": {
+          "active_kwh": 339.4845890470053,
+          "recovery_kwh": 165.9660352005612,
+          "total_kwh": 505.45062424756645,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.000000170680806,
+            35.7135210542184
+          ],
+          "terminal_command_kw": 100.00000254206238,
+          "terminal_storage_change_kwh_th": 5.632511715096676
+        },
+        "physics": {
+          "active_kwh": 336.5616937146257,
+          "recovery_kwh": 166.45293281762014,
+          "total_kwh": 503.0146265322458,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.00000021588219,
+            35.713521134873154
+          ],
+          "terminal_command_kw": 100.0000032152765,
+          "terminal_storage_change_kwh_th": 5.632511962007282
+        },
+        "hybrid": {
+          "active_kwh": 340.27856277673055,
+          "recovery_kwh": 165.82914321770517,
+          "total_kwh": 506.1077059944357,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.000000155894202,
+            35.71352102783402
+          ],
+          "terminal_command_kw": 100.00000232183567,
+          "terminal_storage_change_kwh_th": 5.632511634325478
+        }
+      }
+    },
+    {
+      "seed": 256,
+      "endpoint_check": {
+        "max_node_error_c": 4.3077360345478155e-07,
+        "room_spread_c": 3.4842428320303043e-07,
+        "server_spread_c": 6.217083665660539e-07,
+        "storage_spread_kwh_th": 1.9032526958895346e-06,
+        "command_error_kw": 3.5956077795162855e-06
+      },
+      "policies": {
+        "rule": {
+          "active_kwh": 338.683260421571,
+          "recovery_kwh": 161.49966684941674,
+          "total_kwh": 500.18292727098776,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            23.999999758581364,
+            35.713520318891725
+          ],
+          "terminal_command_kw": 99.99999640439222,
+          "terminal_storage_change_kwh_th": 5.072871774012034
+        },
+        "warm_rule": {
+          "active_kwh": 324.84921579756485,
+          "recovery_kwh": 164.82856614424907,
+          "total_kwh": 489.6777819418139,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.00000004485116,
+            35.71352082969517
+          ],
+          "terminal_command_kw": 100.00000066799807,
+          "terminal_storage_change_kwh_th": 5.072873337748499
+        },
+        "physics": {
+          "active_kwh": 321.89697268822505,
+          "recovery_kwh": 165.42798207491074,
+          "total_kwh": 487.3249547631358,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.000000107005647,
+            35.71352094060009
+          ],
+          "terminal_command_kw": 100.00000159370605,
+          "terminal_storage_change_kwh_th": 5.07287367726473
+        },
+        "hybrid": {
+          "active_kwh": 324.39779983579956,
+          "recovery_kwh": 165.13770828884063,
+          "total_kwh": 489.53550812464016,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.000000090955574,
+            35.713520911961254
+          ],
+          "terminal_command_kw": 100.00000135466163,
+          "terminal_storage_change_kwh_th": 5.072873589591888
+        }
+      }
+    },
+    {
+      "seed": 260,
+      "endpoint_check": {
+        "max_node_error_c": 5.149220001499089e-07,
+        "room_spread_c": 3.5658589681020203e-07,
+        "server_spread_c": 6.362714870533637e-07,
+        "storage_spread_kwh_th": 1.947835166049572e-06,
+        "command_error_kw": 4.29798275547455e-06
+      },
+      "policies": {
+        "rule": {
+          "active_kwh": 288.5869308161573,
+          "recovery_kwh": 161.06645199110733,
+          "total_kwh": 449.6533828072646,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            23.999999711422046,
+            35.71352023474333
+          ],
+          "terminal_command_kw": 99.99999570201724,
+          "terminal_storage_change_kwh_th": 4.7179159262429975
+        },
+        "warm_rule": {
+          "active_kwh": 275.6722306236116,
+          "recovery_kwh": 164.3557367465212,
+          "total_kwh": 440.0279673701328,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.00000002158211,
+            35.71352078817521
+          ],
+          "terminal_command_kw": 100.00000032143666,
+          "terminal_storage_change_kwh_th": 4.7179176204790405
+        },
+        "physics": {
+          "active_kwh": 273.4683202241989,
+          "recovery_kwh": 164.8580518797233,
+          "total_kwh": 438.3263721039222,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.000000068007942,
+            35.713520871014815
+          ],
+          "terminal_command_kw": 100.0000010128874,
+          "terminal_storage_change_kwh_th": 4.7179178740781635
+        },
+        "hybrid": {
+          "active_kwh": 274.857042984235,
+          "recovery_kwh": 164.52788149838233,
+          "total_kwh": 439.38492448261735,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.00000001617763,
+            35.71352077853177
+          ],
+          "terminal_command_kw": 100.00000024094416,
+          "terminal_storage_change_kwh_th": 4.717917590957311
+        }
+      }
+    },
+    {
+      "seed": 264,
+      "endpoint_check": {
+        "max_node_error_c": 3.901887311030805e-07,
+        "room_spread_c": 3.2888608458847557e-07,
+        "server_spread_c": 5.86845516181711e-07,
+        "storage_spread_kwh_th": 1.796526115871444e-06,
+        "command_error_kw": 3.2568514143349603e-06
+      },
+      "policies": {
+        "rule": {
+          "active_kwh": 233.70687255170358,
+          "recovery_kwh": 162.43124803942501,
+          "total_kwh": 396.1381205911286,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            23.999999889787553,
+            35.71352055300854
+          ],
+          "terminal_command_kw": 99.99999835853296,
+          "terminal_storage_change_kwh_th": 1.7240768175411965
+        },
+        "warm_rule": {
+          "active_kwh": 221.94755891096597,
+          "recovery_kwh": 165.79797139434294,
+          "total_kwh": 387.7455303053089,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.00000017637382,
+            35.713521064376685
+          ],
+          "terminal_command_kw": 100.00000262685221,
+          "terminal_storage_change_kwh_th": 1.7240783830063786
+        },
+        "physics": {
+          "active_kwh": 220.54035344019027,
+          "recovery_kwh": 166.30249907732127,
+          "total_kwh": 386.8428525175116,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.000000218673637,
+            35.71352113985406
+          ],
+          "terminal_command_kw": 100.00000325685141,
+          "terminal_storage_change_kwh_th": 1.7240786140673123
+        },
+        "hybrid": {
+          "active_kwh": 221.56567354997392,
+          "recovery_kwh": 165.54718490589318,
+          "total_kwh": 387.1128584558671,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.000000164438994,
+            35.71352104308087
+          ],
+          "terminal_command_kw": 100.00000244909894,
+          "terminal_storage_change_kwh_th": 1.7240783178129055
+        }
+      }
+    },
+    {
+      "seed": 268,
+      "endpoint_check": {
+        "max_node_error_c": 5.370307363250504e-07,
+        "room_spread_c": 4.1713047238545187e-07,
+        "server_spread_c": 7.443037546295272e-07,
+        "storage_spread_kwh_th": 2.278557296619965e-06,
+        "command_error_kw": 4.482521291038211e-06
+      },
+      "policies": {
+        "rule": {
+          "active_kwh": 266.7491132953699,
+          "recovery_kwh": 160.94424475960793,
+          "total_kwh": 427.6933580549778,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            23.999999699031637,
+            35.71352021263459
+          ],
+          "terminal_command_kw": 99.99999551747871,
+          "terminal_storage_change_kwh_th": 4.20179111338263
+        },
+        "warm_rule": {
+          "active_kwh": 254.55079418102574,
+          "recovery_kwh": 164.20282234580222,
+          "total_kwh": 418.75361652682795,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.000000041208747,
+            35.713520823195864
+          ],
+          "terminal_command_kw": 100.00000061374917,
+          "terminal_storage_change_kwh_th": 4.2017929825104146
+        },
+        "physics": {
+          "active_kwh": 252.62453948651006,
+          "recovery_kwh": 164.65411261998068,
+          "total_kwh": 417.27865210649077,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.00000011616211,
+            35.713520956938346
+          ],
+          "terminal_command_kw": 100.0000017300793,
+          "terminal_storage_change_kwh_th": 4.201793391939926
+        },
+        "hybrid": {
+          "active_kwh": 253.36595858977358,
+          "recovery_kwh": 164.53366853487006,
+          "total_kwh": 417.89962712464364,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.000000101179953,
+            35.71352093020505
+          ],
+          "terminal_command_kw": 100.00000150694015,
+          "terminal_storage_change_kwh_th": 4.201793310100549
+        }
+      }
+    },
+    {
+      "seed": 272,
+      "endpoint_check": {
+        "max_node_error_c": 3.980031451078503e-07,
+        "room_spread_c": 3.3756753126112926e-07,
+        "server_spread_c": 6.023362004725641e-07,
+        "storage_spread_kwh_th": 1.8439481550558412e-06,
+        "command_error_kw": 3.322077219536368e-06
+      },
+      "policies": {
+        "rule": {
+          "active_kwh": 269.41729982965785,
+          "recovery_kwh": 162.47036673385915,
+          "total_kwh": 431.887666563517,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            23.99999988548554,
+            35.71352054533227
+          ],
+          "terminal_command_kw": 99.99999829446024,
+          "terminal_storage_change_kwh_th": 3.360607438484557
+        },
+        "warm_rule": {
+          "active_kwh": 257.02415244341523,
+          "recovery_kwh": 165.8362277517715,
+          "total_kwh": 422.86038019518674,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.000000176750408,
+            35.71352106504865
+          ],
+          "terminal_command_kw": 100.00000263246102,
+          "terminal_storage_change_kwh_th": 3.3606090295064077
+        },
+        "physics": {
+          "active_kwh": 255.32834563003587,
+          "recovery_kwh": 166.38829264843378,
+          "total_kwh": 421.71663827846965,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.00000022305307,
+            35.71352114766847
+          ],
+          "terminal_command_kw": 100.00000332207722,
+          "terminal_storage_change_kwh_th": 3.360609282432712
+        },
+        "hybrid": {
+          "active_kwh": 257.35290915878585,
+          "recovery_kwh": 165.7858168783881,
+          "total_kwh": 423.1387260371739,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.00000018163528,
+            35.71352107376493
+          ],
+          "terminal_command_kw": 100.00000270521458,
+          "terminal_storage_change_kwh_th": 3.3606090561897974
+        }
+      }
+    },
+    {
+      "seed": 276,
+      "endpoint_check": {
+        "max_node_error_c": 5.028930587513969e-07,
+        "room_spread_c": 3.4867242604263993e-07,
+        "server_spread_c": 6.221511412718428e-07,
+        "storage_spread_kwh_th": 1.9046081671802995e-06,
+        "command_error_kw": 4.197578817866088e-06
+      },
+      "policies": {
+        "rule": {
+          "active_kwh": 334.67018083332243,
+          "recovery_kwh": 161.11252528545418,
+          "total_kwh": 495.7827061187766,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            23.999999718163433,
+            35.71352024677227
+          ],
+          "terminal_command_kw": 99.99999580242118,
+          "terminal_storage_change_kwh_th": 10.021469216191921
+        },
+        "warm_rule": {
+          "active_kwh": 320.9884851734626,
+          "recovery_kwh": 164.42104443049084,
+          "total_kwh": 485.40952960395344,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.000000006302702,
+            35.7135207609115
+          ],
+          "terminal_command_kw": 100.00000009387031,
+          "terminal_storage_change_kwh_th": 10.021470790140306
+        },
+        "physics": {
+          "active_kwh": 317.98321526634385,
+          "recovery_kwh": 164.9888797320504,
+          "total_kwh": 482.97209499839425,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.00000006683586,
+            35.71352086892341
+          ],
+          "terminal_command_kw": 100.00000099543072,
+          "terminal_storage_change_kwh_th": 10.021471120800088
+        },
+        "hybrid": {
+          "active_kwh": 320.254464937714,
+          "recovery_kwh": 164.63443825690493,
+          "total_kwh": 484.88890319461893,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.00000003080513,
+            35.71352080463224
+          ],
+          "terminal_command_kw": 100.0000004588012,
+          "terminal_storage_change_kwh_th": 10.021470923983774
+        }
+      }
+    },
+    {
+      "seed": 280,
+      "endpoint_check": {
+        "max_node_error_c": 3.645422381737262e-07,
+        "room_spread_c": 3.113794520004376e-07,
+        "server_spread_c": 5.556076843049595e-07,
+        "storage_spread_kwh_th": 1.7008968891119025e-06,
+        "command_error_kw": 3.042783703222085e-06
+      },
+      "policies": {
+        "rule": {
+          "active_kwh": 400.65716924861033,
+          "recovery_kwh": 161.81716423644514,
+          "total_kwh": 562.4743334850555,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            23.999999795699438,
+            35.71352038512309
+          ],
+          "terminal_command_kw": 99.9999969572163,
+          "terminal_storage_change_kwh_th": 2.906213007096504
+        },
+        "warm_rule": {
+          "active_kwh": 384.59280101671044,
+          "recovery_kwh": 165.16348410969508,
+          "total_kwh": 549.7562851264055,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.00000007780878,
+            35.71352088850287
+          ],
+          "terminal_command_kw": 100.0000011588578,
+          "terminal_storage_change_kwh_th": 2.9062145481066883
+        },
+        "physics": {
+          "active_kwh": 380.29795611486537,
+          "recovery_kwh": 165.44319228745914,
+          "total_kwh": 545.7411484023245,
+          "active_violation_min": 60,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.00000010707889,
+            35.713520940730774
+          ],
+          "terminal_command_kw": 100.00000159479688,
+          "terminal_storage_change_kwh_th": 2.906214707993393
+        },
+        "hybrid": {
+          "active_kwh": 385.2517226104616,
+          "recovery_kwh": 165.18710279229657,
+          "total_kwh": 550.4388254027582,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.000000082333575,
+            35.71352089657665
+          ],
+          "terminal_command_kw": 100.0000012262485,
+          "terminal_storage_change_kwh_th": 2.9062145728231683
+        }
+      }
+    },
+    {
+      "seed": 284,
+      "endpoint_check": {
+        "max_node_error_c": 3.1653867438308225e-07,
+        "room_spread_c": 3.5210373994232214e-07,
+        "server_spread_c": 6.282737814444772e-07,
+        "storage_spread_kwh_th": 1.923351574006915e-06,
+        "command_error_kw": 2.6421045618008066e-06
+      },
+      "policies": {
+        "rule": {
+          "active_kwh": 377.5391290612863,
+          "recovery_kwh": 162.41023071733053,
+          "total_kwh": 539.9493597786168,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            23.999999825294164,
+            35.71352043793022
+          ],
+          "terminal_command_kw": 99.99999739799017,
+          "terminal_storage_change_kwh_th": 9.47792298183515
+        },
+        "warm_rule": {
+          "active_kwh": 362.7430100498935,
+          "recovery_kwh": 165.73804213285578,
+          "total_kwh": 528.4810521827493,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.000000140469442,
+            35.713521000310976
+          ],
+          "terminal_command_kw": 100.00000209210454,
+          "terminal_storage_change_kwh_th": 9.477924703466597
+        },
+        "physics": {
+          "active_kwh": 359.54307029240556,
+          "recovery_kwh": 166.09936595321014,
+          "total_kwh": 525.6424362456157,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.000000177397904,
+            35.713521066204
+          ],
+          "terminal_command_kw": 100.00000264210456,
+          "terminal_storage_change_kwh_th": 9.477924905186724
+        },
+        "hybrid": {
+          "active_kwh": 363.68961512822483,
+          "recovery_kwh": 165.6032729617047,
+          "total_kwh": 529.2928880899295,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.000000132991325,
+            35.713520986967445
+          ],
+          "terminal_command_kw": 100.00000198072797,
+          "terminal_storage_change_kwh_th": 9.477924662617694
+        }
+      }
+    },
+    {
+      "seed": 288,
+      "endpoint_check": {
+        "max_node_error_c": 5.535854086247127e-07,
+        "room_spread_c": 3.1049122739545965e-07,
+        "server_spread_c": 5.540227903111372e-07,
+        "storage_spread_kwh_th": 1.696045005772362e-06,
+        "command_error_kw": 4.620700934765409e-06
+      },
+      "policies": {
+        "rule": {
+          "active_kwh": 328.8081610393431,
+          "recovery_kwh": 161.09106269752115,
+          "total_kwh": 489.8992237368642,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            23.999999689753896,
+            35.71352019607992
+          ],
+          "terminal_command_kw": 99.99999537929907,
+          "terminal_storage_change_kwh_th": 8.887695460631562
+        },
+        "warm_rule": {
+          "active_kwh": 314.9099739736765,
+          "recovery_kwh": 164.37658531616736,
+          "total_kwh": 479.2865592898438,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            23.999999999717467,
+            35.71352074916119
+          ],
+          "terminal_command_kw": 99.99999999579204,
+          "terminal_storage_change_kwh_th": 8.887697153794267
+        },
+        "physics": {
+          "active_kwh": 312.42521603440815,
+          "recovery_kwh": 164.6633641323926,
+          "total_kwh": 477.08858016680074,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.000000000245123,
+            35.71352075010271
+          ],
+          "terminal_command_kw": 100.00000000365078,
+          "terminal_storage_change_kwh_th": 8.887697156676568
+        },
+        "hybrid": {
+          "active_kwh": 314.8012615135477,
+          "recovery_kwh": 164.40112478971258,
+          "total_kwh": 479.20238630326025,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            23.999999990932732,
+            35.71352073348621
+          ],
+          "terminal_command_kw": 99.99999986495516,
+          "terminal_storage_change_kwh_th": 8.887697105808034
+        }
+      }
+    },
+    {
+      "seed": 292,
+      "endpoint_check": {
+        "max_node_error_c": 4.6264273123597377e-07,
+        "room_spread_c": 3.211419183912767e-07,
+        "server_spread_c": 5.730272718551532e-07,
+        "storage_spread_kwh_th": 1.7542239438839147e-06,
+        "command_error_kw": 3.861614970901428e-06
+      },
+      "policies": {
+        "rule": {
+          "active_kwh": 290.65120881617594,
+          "recovery_kwh": 161.2574080582461,
+          "total_kwh": 451.908616874422,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            23.999999740720938,
+            35.7135202870226
+          ],
+          "terminal_command_kw": 99.99999613838503,
+          "terminal_storage_change_kwh_th": 6.730843824461954
+        },
+        "warm_rule": {
+          "active_kwh": 277.9551751756328,
+          "recovery_kwh": 164.57313256678026,
+          "total_kwh": 442.52830774241306,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.000000028553558,
+            35.71352080061466
+          ],
+          "terminal_command_kw": 100.00000042526702,
+          "terminal_storage_change_kwh_th": 6.730845396735284
+        },
+        "physics": {
+          "active_kwh": 275.93542852216336,
+          "recovery_kwh": 164.9384942807898,
+          "total_kwh": 440.8739228029532,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.000000054859754,
+            35.71352084755393
+          ],
+          "terminal_command_kw": 100.00000081706267,
+          "terminal_storage_change_kwh_th": 6.730845540431749
+        },
+        "hybrid": {
+          "active_kwh": 277.6055750856029,
+          "recovery_kwh": 164.75798569799161,
+          "total_kwh": 442.3635607835945,
+          "active_violation_min": 0,
+          "recovery_violation_min": 0.0,
+          "terminal_c": [
+            24.000000061862856,
+            35.71352086004987
+          ],
+          "terminal_command_kw": 100.00000092136453,
+          "terminal_storage_change_kwh_th": 6.730845578685898
+        }
+      }
+    }
+  ]
+}

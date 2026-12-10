@@ -2,6 +2,8 @@
 
 **Release 1.0 · local research demonstrator verified**
 
+**Follow-up experiment.** All 56 healthy controller replays met the endpoint checks. After recovery, the hybrid used 0.009 kWh less than the 25 °C rule on average, with a paired interval spanning zero. The expanded suite passed 32 tests on Windows. The release verification below records the original 28-test cross-platform run. [Matched-endpoint report](docs/matched-endpoint.md)
+
 | Phase | Verified deliverable |
 |---|---|
 | 0 · Feasibility | Separate Git repository, industry requirements, alternative review and acceptance gates |

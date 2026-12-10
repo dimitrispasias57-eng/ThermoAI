@@ -41,7 +41,11 @@ Across **14 held-out synthetic episodes**, 30-minute room temperature MAE was **
 
 Raising the rule controller's temperature target accounts for almost the entire difference between the 22 °C rule and hybrid control. Their final stored thermal energy also differs. Under a 90% cooling-capacity loss, **all three primary strategies violated limits**. The learned alarm detected all 14 failure events within the first five-minute sample on the commissioning-policy replay. [Technical report](docs/technical-report.md) · [Full benchmark, including per-episode controller results](src/thermoai/artifacts/benchmark.json)
 
-## Architecture
+### Does the result survive matching the final temperatures?
+
+On the same 14 healthy episodes, all four policies handed off to one recovery controller for six hours. Counting its electricity brought the hybrid and 25 °C rule to **470.605 and 470.614 kWh** respectively. Both stayed within the sampled thermal limits. The paired 95% bootstrap interval for hybrid minus rule was **−0.314 to +0.312 kWh**. Either strategy could use less electricity on an individual scenario. [Protocol and results](docs/matched-endpoint.md)
+
+## System architecture
 
 ```mermaid
 flowchart LR
@@ -99,7 +103,7 @@ Invoke-RestMethod http://127.0.0.1:8000/api/optimisation -Method Post -ContentTy
 
 ## Scope and next experiments
 
-The room and server are lumped thermal masses. Real racks have bypass flow, spatial hot spots, humidity constraints and equipment-specific limits. Workload and weather are treated as scheduled over the forecast horizon. The PUE proxy counts modelled IT and cooling electricity across a short episode. Field validation would require metered plant data, identified parameters, uncertain disturbance forecasts and an independent supervisory controller. A higher-fidelity EnergyPlus benchmark and matched terminal-state experiments are natural next steps.
+The room and server are lumped thermal masses. Real racks have bypass flow, spatial hot spots, humidity constraints and equipment-specific limits. Workload and weather are treated as scheduled over the forecast horizon. The PUE proxy counts modelled IT and cooling electricity across a short episode. Field validation would require metered plant data, identified parameters, uncertain disturbance forecasts and an independent supervisory controller. A higher-fidelity EnergyPlus benchmark would test whether the matched-endpoint result transfers to a different plant.
 
 ## Project materials
 
