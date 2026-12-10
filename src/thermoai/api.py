@@ -9,8 +9,9 @@ from typing import Annotated, Literal
 
 import numpy as np
 from fastapi import FastAPI, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from markdown_it import MarkdownIt
 from pydantic import BaseModel, ConfigDict, Field
 
 from .control import controller
@@ -128,6 +129,7 @@ def simulation(s: Scenario):
             "missing": e.inputs.missing[i + 1].tolist(),
             "fallback": bool(e.fallback[i]),
             "alert": diag["learned"][i],
+            "event_active": bool(e.inputs.active[i]),
         }
         for i in range(len(e.command))
     ]
@@ -191,6 +193,13 @@ def evaluation():
 @app.get("/", include_in_schema=False)
 def dashboard():
     return FileResponse(WEB / "index.html")
+
+
+@app.get("/guide", response_class=HTMLResponse, include_in_schema=False)
+def user_guide():
+    source = (WEB / "user-guide.md").read_text(encoding="utf-8")
+    content = MarkdownIt("commonmark", {"html": False}).enable("table").render(source)
+    return (WEB / "guide.html").read_text(encoding="utf-8").replace("<!-- guide -->", content)
 
 
 app.mount("/assets", StaticFiles(directory=WEB), name="assets")

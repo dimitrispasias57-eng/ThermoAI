@@ -20,6 +20,14 @@ const controllers = {
   physics: "Physics predictive",
   hybrid: "Hybrid predictive",
 };
+const roomLimitC = 27;
+const eventLabels = {
+  degradation: "Cooling degradation",
+  failure: "Cooling failure",
+  heat_surge: "Heat surge",
+  sensor_bias: "Sensor bias",
+  heatwave: "Heatwave",
+};
 let episode,
   timer,
   revision = 0,
@@ -82,16 +90,16 @@ function metrics(index) {
     return { ...p, cooling_kwh: electric, pue_proxy: 1 + electric / it };
   });
   const cards = [
-    ["Room sensor", fmt(last.room_c, 2), "°C", "Room limit 27 °C", "room_c"],
+    ["Room sensor", fmt(last.room_c, 2), "°C", `Room limit ${roomLimitC} °C`, "room_c"],
     [
-      "Cooling demand",
+      "Heat removed now",
       fmt(last.cooling_kw),
       "kWₜₕ",
-      "Delivered heat removal",
+      "Thermal power",
       "cooling_kw",
     ],
     [
-      "Cooling electricity",
+      "Cooling energy so far",
       fmt(electric),
       "kWh",
       "Since episode start",
@@ -123,7 +131,7 @@ function metrics(index) {
     .join("");
   const meters = [
     ["IT power", last.it_kw, "kW", 200, "#35797b"],
-    ["Cooling electricity", last.electric_kw, "kW", 80, "#699d80"],
+    ["Cooling power now", last.electric_kw, "kW", 80, "#699d80"],
     ["Server sensor", last.server_c, "°C", 50, "#a48252"],
     ["Outdoor air", last.ambient_c, "°C", 50, "#7e94b4"],
   ];
@@ -180,6 +188,7 @@ function thermal(index, prediction, status = "") {
     ...future.map((p) => [last[0] + p.ahead_min, p.mean_c[0]]),
   ];
   const values = [...history, ...lower, ...upper].map((p) => p[1]);
+  values.push(roomLimitC);
   const lo = Math.floor(Math.min(...values) * 2 - 0.5) / 2,
     hi = Math.ceil(Math.max(...values) * 2 + 0.5) / 2;
   const start = history[0][0],
@@ -214,6 +223,9 @@ function thermal(index, prediction, status = "") {
       '" fill="#d9def3"/><polyline points="' + coords(line) +
       '" fill="none" stroke="#405995" stroke-width="2.5" stroke-dasharray="6 4"/>';
   }
+  const limitY = y(roomLimitC);
+  svg += `<path d="M48 ${limitY} H743" class="limit-line"/>
+    <text x="54" y="${limitY - 5}" class="limit-label">${roomLimitC} °C room limit</text>`;
   svg += '<polyline points="' + coords(history) +
     '" fill="none" stroke="#007e72" stroke-width="2.8"/><path d="M' + x(last[0]) +
     ' 24 V183" stroke="#909eaa" stroke-dasharray="3 4"/><circle cx="' +
@@ -227,15 +239,12 @@ function thermal(index, prediction, status = "") {
     "</g>";
   byId("forecastLegend").hidden = byId("intervalLegend").hidden = !future.length;
   const note = byId("forecastNote");
-  const alarm = future.length > 0 && episode.points[index].alert;
-  note.classList.toggle("alarm-note", alarm);
   if (!future.length) {
     note.textContent = status;
     return;
   }
   const horizon = future.at(-1);
   note.textContent =
-    (alarm ? "Alarm active. Forecast and interval assume healthy equipment. " : "") +
     "Fixed command · nominal room-holding load at +" + horizon.ahead_min +
     " min: " + fmt(horizon.room_hold_demand_kw_th) + " kW thermal." +
     (prediction.outside_training_range ? " Outside training range." : "");
@@ -246,6 +255,11 @@ async function render() {
     index = Number(byId("cursor").value),
     current = episode.points[index];
   metrics(index);
+  const warning = byId("forecastWarning");
+  const event = current.event_active ? eventLabels[episode.scenario.scenario] : "";
+  const signal = event ? `${event} active.` : current.alert ? "Sensor alarm active." : "";
+  warning.hidden = !signal || index === episode.points.length - 1;
+  warning.textContent = warning.hidden ? "" : signal + " The forecast range assumes healthy equipment.";
   const plan = episode.points.slice(index + 1, index + 7).map((p) => ({
     it_kw: p.it_kw,
     ambient_c: p.ambient_c,
@@ -299,10 +313,10 @@ async function run(event) {
       "controls",
       Object.entries(c).map(([k, v]) => [
         controllers[k],
+        v.violation_minutes + " min",
         fmt(v.cooling_kwh) + " kWh",
         fmt(v.delivered_kwh_th) + " kWhₜₕ",
         fmt(v.pue_proxy, 3),
-        v.violation_minutes + " min",
         v.fallback_steps,
       ]),
     );

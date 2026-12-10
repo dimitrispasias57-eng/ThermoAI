@@ -28,7 +28,7 @@
     <main>
       <header>
         <span>Laboratory &nbsp; / &nbsp; <b>Cooling system</b></span
-        ><a href="/docs">API reference ↗</a>
+        ><div class="header-links"><a href="/guide">User guide</a><a href="/docs">API reference ↗</a></div>
       </header>
       <section id="overview">
         <div class="intro">
@@ -107,13 +107,14 @@
           <div class="legend">
             <span><i></i>Sensor</span>
             <span id="forecastLegend"><i class="dashed"></i>Forecast</span>
-            <span id="intervalLegend"><i class="band"></i>90% healthy interval</span>
+            <span id="intervalLegend"><i class="band"></i>Expected range with healthy equipment (90%)</span>
           </div>
+          <p id="forecastWarning" class="forecast-warning" role="status" hidden></p>
           <svg
             id="thermal"
             viewBox="0 0 760 220"
             role="img"
-            aria-label="Room temperature history and conditional forecast in degrees Celsius"
+            aria-label="Room temperature history and conditional forecast in degrees Celsius, with a 27 °C upper room limit"
           ></svg>
           <div class="playback">
             <button type="button" id="play" class="secondary">▶ Replay</button
@@ -141,17 +142,17 @@
             <div class="eyebrow">EXPERIMENTS</div>
             <h2>Strategy comparison</h2>
           </div>
-          <span class="meta">Paired full-episode replay</span>
+          <span class="meta">Full 12-hour totals at every replay time</span>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Controller</th>
-                <th>Cooling electricity</th>
+                <th>Time outside limits</th>
+                <th>Cooling energy used</th>
                 <th>Delivered cooling</th>
                 <th>PUE proxy</th>
-                <th>Violation time</th>
                 <th>Fallback steps</th>
               </tr>
             </thead>

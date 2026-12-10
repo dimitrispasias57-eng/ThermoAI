@@ -135,6 +135,13 @@ header a {
   text-decoration: none;
   font-weight: 600;
 }
+.header-links {
+  display: flex;
+  gap: 14px;
+}
+.header-links a:hover, .guide header a:hover {
+  text-decoration: underline;
+}
 .intro {
   margin: 30px 0 22px;
 }
@@ -298,6 +305,7 @@ article {
 }
 .legend {
   display: flex;
+  flex-wrap: wrap;
   gap: 15px;
   font-size: 11px;
   color: var(--muted);
@@ -322,9 +330,29 @@ article {
   background: #d9dff2;
   height: 8px;
 }
-.footnote.alarm-note {
-  color: #854416;
+.forecast-warning {
+  border-left: 3px solid #ad5c25;
+  background: #fff3e7;
+  padding: 8px 12px;
+  color: #763c13;
   font-weight: 600;
+  font-size: 13px;
+}
+.limit-line {
+  stroke: #854416;
+  stroke-dasharray: 8 3 2 3;
+  stroke-width: 1.5;
+}
+.limit-label {
+  fill: #763c13;
+  stroke: white;
+  stroke-width: 3px;
+  paint-order: stroke;
+  font-weight: 650;
+}
+#controls td:nth-child(2) {
+  font-weight: 650;
+  background: #f5f8f6;
 }
 #thermal {
   width: 100%;
@@ -435,6 +463,36 @@ footer {
 :focus-visible {
   outline: 3px solid #3587b2;
   outline-offset: 2px;
+}
+main.guide {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 clamp(12px, 3vw, 36px);
+}
+.guide article {
+  margin: 18px 0;
+  padding: clamp(16px, 4vw, 42px);
+  line-height: 1.58;
+}
+.guide h2 {
+  margin-top: 1.5em;
+}
+.guide li + li {
+  margin-top: 0.6em;
+}
+.guide table {
+  white-space: normal;
+}
+.guide th, .guide td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px;
+}
+.guide td:first-child {
+  width: 30%;
+}
+.guide article a, .guide footer a {
+  color: #08665d;
 }
 @media (max-width: 1150px) {
   aside {

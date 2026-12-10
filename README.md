@@ -19,6 +19,8 @@ uv run --frozen uvicorn thermoai.api:app --host 127.0.0.1 --port 8000
 
 Open [the dashboard](http://127.0.0.1:8000). Press **Replay** to advance the simulated clock. Select **Cooling degradation** and **Run simulation** to compare the same 12-hour episode under rule-based, physics predictive and hybrid predictive control. Change the forecast model to see how its trajectory and uncertainty band change. Full-episode controller totals and held-out model results have separate tables.
 
+For a first run, open **User guide** in the dashboard and follow a healthy day and a cooling failure side by side. The [dashboard user guide](src/thermoai/assets/user-guide.md) explains the controls, chart, units and alarms, and shows how to check the temperature and electricity calculations.
+
 For Docker, run `docker compose up --build --wait` and use the same local address. [Deployment guide](docs/deployment.md)
 
 ## What the experiments found

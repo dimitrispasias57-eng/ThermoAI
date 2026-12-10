@@ -42,6 +42,7 @@ class Point(BaseModel):
     missing: tuple[bool, bool]
     fallback: bool
     alert: bool
+    event_active: bool
 
 
 class HorizonPoint(BaseModel):

@@ -43,6 +43,14 @@ def verify(capture: bool):
             expect(page.locator("#thermal polyline")).to_have_count(2)
             expect(page.locator("#controls tr")).to_have_count(3)
             expect(page.locator("#models tr")).to_have_count(6)
+            expect(page.get_by_text("Heat removed now", exact=True)).to_be_visible()
+            expect(page.get_by_text("Cooling power now", exact=True)).to_be_visible()
+            expect(page.locator("#thermal .limit-label")).to_have_text("27 °C room limit")
+            expect(page.locator("#intervalLegend")).to_contain_text("with healthy equipment")
+            expect(page.locator("#forecastWarning")).to_be_hidden()
+            headers = page.locator("#experiments table").first.get_by_role("columnheader")
+            expect(headers.nth(1)).to_have_text("Time outside limits")
+            expect(page.get_by_text("Full 12-hour totals at every replay time")).to_be_visible()
             if capture:
                 out = Path("docs/images")
                 out.mkdir(parents=True, exist_ok=True)
@@ -58,7 +66,8 @@ def verify(capture: bool):
             page.locator("#model").select_option("physics")
             page.locator("#cursor").fill("85")
             expect(page.locator("#clock")).to_have_text("07:10")
-            expect(page.locator("#forecastNote")).to_contain_text("Alarm active")
+            expect(page.locator("#forecastWarning")).to_contain_text("Cooling failure active")
+            expect(page.locator("#controls tr").first.locator("td").nth(1)).to_have_text("340 min")
             if capture:
                 page.locator('a[href="#experiments"]').click()
                 page.locator("#experiments").evaluate(
@@ -75,9 +84,9 @@ def verify(capture: bool):
             expect(page.locator("#intervalLegend")).to_be_hidden()
             expect(page.locator("#thermal polyline")).to_have_count(1)
             hybrid_row = page.locator("#controls tr").filter(has_text="Hybrid predictive")
-            meter = page.locator("#kpis .metric").filter(has_text="Cooling electricity")
+            meter = page.locator("#kpis .metric").filter(has_text="Cooling energy so far")
             expect(meter.locator("strong")).to_have_text(
-                hybrid_row.locator("td").nth(1).inner_text()
+                hybrid_row.locator("td").nth(2).inner_text()
             )
             expect(page.locator("#play")).to_contain_text("Replay")
             page.locator("#play").click()
@@ -85,9 +94,19 @@ def verify(capture: bool):
             page.locator("#play").click()
             expect(page.locator("#intervalLegend")).to_be_visible()
             expect(page.locator("#thermal polyline")).to_have_count(2)
+            expect(page.locator("#forecastWarning")).to_be_hidden()
             page.set_viewport_size({"width": 390, "height": 844})
             page.evaluate("window.scrollTo(0,0)")
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            page.get_by_role("link", name="User guide").click()
+            expect(page.get_by_role("heading", name="A first run with ThermoAI")).to_be_visible()
+            expect(page.get_by_role("cell", name="Heat removed now · kWₜₕ")).to_be_visible()
+            expect(
+                page.get_by_role("heading", name="How the calculations are checked")
+            ).to_be_visible()
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            page.get_by_role("link", name="Return to dashboard").click()
+            expect(page.locator("#controls tr")).to_have_count(3)
             assert not errors, errors
             browser.close()
             print(
