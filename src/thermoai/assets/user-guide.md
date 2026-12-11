@@ -1,6 +1,10 @@
 # A first run with ThermoAI
 
-ThermoAI is a simulator for a room full of servers. Use it to answer questions such as “If the cooling equipment loses capacity for four hours, how hot does the room get?” or “Which controller keeps temperatures within the chosen limits using the least electricity?” All readings come from a simulated facility.
+Imagine your laptop getting warm when you play a game. Now imagine a room full of busy computers. ThermoAI lets you play out a day in a pretend version of that room. You can try different ways of cooling it and see how much electricity each one uses.
+
+**Where does the AI help?** The computer program has practiced on pretend days. It makes a temperature guess using heat rules, then uses what it learned from past mistakes to improve the guess. The cooling controller tries several settings in the pretend room before choosing one. You can replay the same day to see what happens if the cooler loses power.
+
+**How did we check it?** Think of heat as blocks. If the computers make ten blocks and the cooler carries away seven, three should stay inside when no heat crosses the walls. We check that the heat adds up. We also give the same room to a second calculator and compare temperatures. Finally, we ask the AI to guess **before** showing it what happened. It guessed well on healthy pretend days and sometimes missed by many degrees when cooling failed. Checking a real room would take real thermometer and electricity readings.
 
 ## Try the same day twice
 
