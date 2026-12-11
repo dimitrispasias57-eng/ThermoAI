@@ -1,5 +1,9 @@
 # ThermoAI
 
+[Run the cooling dashboard online](https://dimitrispasias57-eng.github.io/EngineeringPortfolio/thermo/) · [Recorded walkthrough](https://dimitrispasias57-eng.github.io/EngineeringPortfolio/assets/thermoai.mp4) · [Engineering portfolio](https://dimitrispasias57-eng.github.io/EngineeringPortfolio/)
+
+The public dashboard runs the same simulation and forecast functions in a browser worker. Change a scenario or operating condition, replay the temperatures and download the simulated results. The packaged v1.0.2 release remains available below.
+
 [![CI status on main](https://github.com/dimitrispasias57-eng/ThermoAI/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/dimitrispasias57-eng/ThermoAI/actions/workflows/verify.yml?query=branch%3Amain) · [Release v1.0.2](https://github.com/dimitrispasias57-eng/ThermoAI/releases/tag/v1.0.2)
 
 **Physics-Guided AI Digital Twin for Intelligent Data Centre Cooling and Energy Optimisation**

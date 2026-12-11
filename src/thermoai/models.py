@@ -5,9 +5,6 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-from sklearn.linear_model import Ridge
-from sklearn.neural_network import MLPRegressor
-from threadpoolctl import threadpool_limits
 
 from .data import Episode
 from .physics import Array, advance
@@ -38,6 +35,10 @@ def physics(x: Array) -> Array:
 
 
 def fit(episodes: list[Episode]) -> Bundle:
+    from sklearn.linear_model import Ridge
+    from sklearn.neural_network import MLPRegressor
+    from threadpoolctl import threadpool_limits
+
     x = np.concatenate(
         [features(e.observed[:-1], e.inputs.it, e.inputs.ambient, e.command) for e in episodes]
     )

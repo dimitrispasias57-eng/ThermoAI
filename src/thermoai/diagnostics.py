@@ -1,7 +1,6 @@
 """Causal innovation diagnostics calibrated without access to test fault labels."""
 
 import numpy as np
-from sklearn.linear_model import LogisticRegression
 
 from .data import Episode
 from .models import Bundle, Twin, features
@@ -33,6 +32,8 @@ def scores(matrix: Array, params: Bundle) -> tuple[Array, Array]:
 def fit_detector(
     twin: Twin, normal: list[Episode], faults: list[Episode], validation: list[Episode]
 ) -> None:
+    from sklearn.linear_model import LogisticRegression
+
     episodes = normal + faults
     x = np.concatenate([indicators(e, twin) for e in episodes])
     labels = np.concatenate([e.inputs.active for e in episodes])
